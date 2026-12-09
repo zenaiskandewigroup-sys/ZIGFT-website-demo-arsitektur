@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>RUANGARA — Architecture & Design Studio</title>
+  <meta name="description" content="Architecture and interior design studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       ZIGFT STUDIO — EDITABLE ARCHITECTURE LANDING PAGE
+       Edit warna, ukuran, dan layout di sini bila diperlukan.
+       Konten client diatur terpusat pada object CLIENT di bawah.
+       ========================================================= */
+    :root {
+      --bg: #f5f3ee;
+      --surface: #eae7df;
+      --ink: #262923;
+      --muted: #77796f;
+      --accent: #a58d6b;
+      --line: #d9d6cc;
+      --dark: #252923;
+      --page: 7.2%;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .demo-ribbon {
+      position: relative; z-index: 30; padding: 9px 12px; text-align: center;
+      background: var(--ink); color: #fff; font-size: 9px; font-weight: 700;
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    .header {
+      height: 88px; padding: 0 var(--page); display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20; background: rgba(245,243,238,.96);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 170px; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; display: none; }
+    .brand-name { font-family: "Playfair Display", serif; font-size: 25px; letter-spacing: .02em; }
+    .brand-sub { display: block; font-size: 8px; letter-spacing: .18em; color: var(--muted); margin-top: 3px; }
+    .nav { display: flex; align-items: center; gap: clamp(18px,3vw,42px); }
+    .nav a, .header-cta { font-size: 10px; letter-spacing: .07em; }
+    .nav a { color: #66685f; }
+    .nav a:hover { color: var(--accent); }
+    .header-cta { border-bottom: 1px solid var(--ink); padding: 10px 0; }
+    .menu-btn { display: none; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
+    .mobile-nav { display: none; }
+
+    .hero {
+      padding: 72px var(--page) 90px; min-height: 650px; display: grid;
+      grid-template-columns: .85fr 1.15fr; gap: 6%; align-items: center;
+    }
+    .eyebrow { color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; line-height: 1.8; }
+    .hero h1 { font: 400 clamp(58px,7.5vw,105px)/.99 "Playfair Display", serif; letter-spacing: -.055em; margin: 22px 0; max-width: 600px; }
+    .hero h1 em { color: var(--accent); font-weight: 400; }
+    .hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.95; max-width: 420px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; padding: 0 21px; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; transition: .2s; border: 1px solid transparent; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--ink); color: white; }
+    .btn-outline { border-color: var(--line); }
+    .hero-note { margin-top: 58px; display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+    .hero-note:before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+    .hero-visual { position: relative; min-width: 0; }
+    .photo { background: linear-gradient(135deg,#d9d4c9,#a9a99c 55%,#e7e3d9); position: relative; overflow: hidden; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .photo-placeholder { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: rgba(38,41,35,.62); gap: 8px; padding: 20px; }
+    .photo-placeholder b { font-size: 9px; letter-spacing: .16em; }
+    .photo-placeholder small { font: 10px monospace; }
+    .hero-photo { height: clamp(360px,47vw,570px); }
+    .photo-caption { display: flex; justify-content: space-between; margin-top: 12px; font-size: 8px; color: var(--muted); letter-spacing: .13em; }
+    .hero-stamp { position: absolute; left: -37px; top: 12%; width: 94px; height: 94px; border: 1px solid #fff; border-radius: 50%; display: grid; place-content: center; text-align: center; color: white; font: 13px/1.3 "Playfair Display",serif; transform: rotate(-10deg); }
+
+    .section { padding: 100px 10%; }
+    .kicker { display: flex; gap: 18px; align-items: center; color: var(--accent); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+    .kicker span:first-child { color: #aaa69c; }
+    .about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: center; margin-top: 48px; }
+    .about-photo { height: 490px; }
+    .about-copy { max-width: 520px; }
+    h2 { font: 400 clamp(38px,4.5vw,61px)/1.12 "Playfair Display",serif; letter-spacing: -.04em; margin: 18px 0 22px; }
+    .body-copy { color: var(--muted); font-size: 12px; line-height: 2; }
+    .signature { margin-top: 27px; color: var(--accent); font: italic 18px "Playfair Display",serif; }
+
+    .portfolio-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin: 42px 0; }
+    .portfolio-heading h2 { max-width: 620px; margin: 0; }
+    .portfolio-heading p { max-width: 300px; }
+    .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 24px; }
+    .project:nth-child(even) { margin-top: 72px; }
+    .project-photo { height: clamp(250px,35vw,430px); }
+    .project-meta { display: flex; justify-content: space-between; gap: 15px; padding-top: 14px; }
+    .project-meta h3 { font: 400 23px "Playfair Display",serif; margin: 0 0 6px; }
+    .project-meta p, .project-meta > span { margin: 0; color: var(--muted); font-size: 9px; letter-spacing: .04em; }
+
+    .services { background: var(--surface); }
+    .services-heading { display: grid; grid-template-columns: 1fr .6fr; gap: 10%; align-items: end; margin: 42px 0; }
+    .services-heading h2 { margin: 0; }
+    .service-list { border-top: 1px solid var(--line); }
+    .service { display: grid; grid-template-columns: 48px 1fr 1.15fr 20px; gap: 20px; align-items: center; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .service-num { color: var(--accent); font-size: 10px; }
+    .service h3 { font: 400 22px "Playfair Display",serif; margin: 0; }
+    .service p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; }
+    .service-arrow { color: var(--accent); }
+
+    .philosophy { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; align-items: center; }
+    .philosophy h2 { margin-top: 12px; }
+    .philosophy-quote { font: 400 clamp(27px,3.2vw,43px)/1.35 "Playfair Display",serif; }
+    .contact { background: var(--dark); color: #f5f3ee; display: grid; grid-template-columns: 1fr 1fr; }
+    .contact-photo { min-height: 500px; }
+    .contact-photo .photo { height: 100%; min-height: 500px; }
+    .contact-content { padding: 75px clamp(35px,8vw,110px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .contact-content .eyebrow { color: #c7ae8b; }
+    .contact-content h2 { font-size: clamp(42px,5vw,65px); }
+    .contact-content > p:not(.eyebrow) { color: #c2c3ba; font-size: 12px; line-height: 1.9; max-width: 390px; }
+    .contact-content .btn { margin-top: 20px; background: #f5f3ee; color: var(--ink); }
+    .contact-info { display: flex; flex-direction: column; gap: 9px; margin-top: 35px; color: #c2c3ba; font-size: 9px; }
+    .footer { background: #1e211d; color: #d4d4ca; padding: 28px var(--page); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .footer-brand { font: 25px "Playfair Display",serif; }
+    .footer small { color: #aeb0a5; font-size: 8px; letter-spacing: .1em; }
+    .zigft-credit { color: #d0b58f !important; }
+    .float-wa { position: fixed; z-index: 25; right: 22px; bottom: 20px; border-radius: 40px; padding: 13px 17px; background: var(--ink); color: white; box-shadow: 0 8px 25px #0002; font-size: 10px; letter-spacing: .05em; }
+    .float-wa b { color: #c9b18f; margin-right: 8px; font-size: 14px; }
+
+    /* Inquiry form */
+    .inquiry { background: #eeece5; }
+    .form-wrap { display: grid; grid-template-columns: .75fr 1.25fr; gap: 9%; margin-top: 40px; }
+    .form-intro h2 { margin-top: 10px; }
+    .form-intro p { color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #62655c; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #d5d2c8; background: #f8f7f2; color: var(--ink); padding: 13px 14px; outline: none; border-radius: 0; font-size: 11px; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 115px; resize: vertical; }
+    .form-note { color: var(--muted); font-size: 9px; line-height: 1.7; margin-top: 13px; }
+    .form-submit { margin-top: 18px; }
+
+    @media (min-width:1450px) { .section { padding-left: max(10%,calc((100vw - 1280px)/2)); padding-right: max(10%,calc((100vw - 1280px)/2)); } }
+    @media (max-width:900px) {
+      :root { --page: 5%; }
+      .section { padding: 80px 7%; }
+      .nav { gap: 16px; }
+      .contact-content { padding: 55px 7%; }
+      .service { grid-template-columns: 35px 1fr 1.1fr 16px; gap: 12px; }
+    }
+    @media (max-width:700px) {
+      html { scroll-padding-top: 72px; }
+      .demo-ribbon { font-size: 8px; letter-spacing: .1em; }
+      .header { height: 72px; padding: 0 6%; }
+      .brand-name { font-size: 23px; }
+      .nav, .header-cta { display: none; }
+      .menu-btn { display: block; }
+      .mobile-nav { display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 10px 7% 20px; border-bottom: 1px solid var(--line); }
+      .mobile-nav[hidden] { display: none; }
+      .mobile-nav a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 35px; padding: 55px 6% 65px; min-height: auto; }
+      .hero h1 { font-size: clamp(61px,14vw,92px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 12px; }
+      .hero-note { margin-top: 35px; }
+      .hero-photo { height: clamp(320px,95vw,480px); }
+      .hero-stamp { left: auto; right: -8px; top: -20px; width: 76px; height: 76px; font-size: 11px; }
+      .section { padding: 70px 6%; }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 35px; }
+      .about-photo { height: clamp(330px,95vw,470px); }
+      .portfolio-heading, .services-heading { display: block; margin: 35px 0; }
+      .portfolio-heading p { margin-top: 15px; }
+      .portfolio-grid { gap: 30px 14px; }
+      .project:nth-child(even) { margin-top: 42px; }
+      .project-photo { height: clamp(190px,55vw,320px); }
+      .project-meta h3 { font-size: 18px; }
+      .project-meta p, .project-meta > span { font-size: 8px; }
+      .service { grid-template-columns: 30px 1fr 16px; gap: 12px; padding: 20px 0; }
+      .service h3 { font-size: 19px; }
+      .service p { grid-column: 2/3; grid-row: 2; }
+      .service-arrow { grid-column: 3; grid-row: 1; }
+      .philosophy { grid-template-columns: 1fr; gap: 10px; }
+      .contact { grid-template-columns: 1fr; }
+      .contact-photo, .contact-photo .photo { min-height: 320px; height: 320px; }
+      .contact-content { padding: 60px 7%; }
+      .form-wrap { grid-template-columns: 1fr; gap: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer { padding: 27px 6%; display: grid; grid-template-columns: 1fr 1fr; }
+      .footer small:nth-child(2) { text-align: right; }
+      .footer small:last-child { grid-column: 1/-1; }
+      .float-wa { right: 13px; bottom: 13px; }
+    }
+    @media (max-width:420px) {
+      .actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .project:nth-child(even) { margin-top: 0; }
+      .project-photo { height: 300px; }
+      .footer { grid-template-columns: 1fr; }
+      .footer small:nth-child(2) { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PITA DEMO: teksnya bisa diganti dari CLIENT.demo.ribbonText -->
+  <div class="demo-ribbon" id="demoRibbon">DEMO BUATAN ZIGFT STUDIO — CONTOH KONSEP WEBSITE</div>
+
+  <header class="header">
+    <a href="#home" class="brand" aria-label="Kembali ke atas">
+      <img id="brandLogoImage" src="gambar/logo.png" alt="Logo brand">
+      <span>
+        <span class="brand-name" id="brandName">RUANGARA</span>
+        <span class="brand-sub" id="brandDescriptor">ARCHITECTURE & DESIGN STUDIO</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#about">STUDIO</a><a href="#works">PROJECTS</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a>
+    </nav>
+    <a class="header-cta wa-link" href="#inquiry">DISCUSS A PROJECT ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="mobile-nav" id="mobileNav" hidden>
+      <a href="#about">Studio</a><a href="#works">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">ARCHITECTURE & INTERIORS · BANDUNG, INDONESIA</p>
+        <h1><span id="heroLine1">Spaces that</span><br><em id="heroLine2">inspire.</em></h1>
+        <p id="heroDescription">Kami merancang ruang yang menyatukan fungsi, estetika, dan hubungan manusia dengan lingkungan sekitarnya.</p>
+        <div class="actions">
+          <a class="btn btn-dark wa-link" href="#inquiry" id="heroCta">START A CONVERSATION ↗</a>
+          <a class="btn btn-outline" href="#works" id="heroSecondary">EXPLORE PROJECTS ↓</a>
+        </div>
+        <div class="hero-note" id="heroNote">Architecture · Interior · Thoughtful living</div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo hero-photo">
+          <div class="photo-placeholder"><b>HERO IMAGE</b><small>gambar/hero.png</small></div>
+          <img id="heroImage" src="gambar/hero.png" alt="Featured architecture project">
+        </div>
+        <div class="photo-caption"><span id="heroCaption">01 / SELECTED PROJECT</span><span id="heroCaptionRight">DESIGNED WITH INTENTION</span></div>
+        <div class="hero-stamp" id="heroStamp">FORM<br>MEETS<br>FEELING</div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="kicker"><span>01</span><span id="aboutKicker">OUR PERSPECTIVE</span></div>
+      <div class="about-grid">
+        <div class="photo about-photo">
+          <div class="photo-placeholder"><b>ABOUT IMAGE</b><small>gambar/about.png</small></div>
+          <img id="aboutImage" src="gambar/about.png" alt="Studio and design process">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow" id="aboutEyebrow">A THOUGHTFUL APPROACH</p>
+          <h2 id="aboutTitle">Architecture begins with understanding.</h2>
+          <p class="body-copy" id="aboutDescription">Bagi kami, arsitektur bukan hanya tentang membangun ruang. Ini tentang memahami bagaimana manusia hidup, berinteraksi, dan merasakan lingkungan di sekitarnya.</p>
+          <p class="signature" id="aboutSignature">Designed around the way you live.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="kicker"><span>02</span><span id="worksKicker">THE PORTFOLIO</span></div>
+      <div class="portfolio-heading">
+        <h2 id="worksTitle">Selected works, shaped by purpose.</h2>
+        <p class="body-copy" id="worksIntro">Setiap proyek dimulai dari tempat, kebutuhan, dan cerita orang-orang yang menghidupkannya.</p>
+      </div>
+      <div class="portfolio-grid" id="projectGrid"></div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="kicker"><span>03</span><span id="servicesKicker">WHAT WE DO</span></div>
+      <div class="services-heading">
+        <h2 id="servicesTitle">Design with a sense of belonging.</h2>
+        <p class="body-copy" id="servicesIntro">Dari konsep arsitektur hingga detail interior, kami mengembangkan solusi desain yang menyatukan ide dan kebutuhan menjadi ruang yang bermakna.</p>
+      </div>
+      <div class="service-list" id="serviceList"></div>
+    </section>
+
+    <section class="section philosophy">
+      <div>
+        <div class="kicker"><span>04</span><span id="philosophyKicker">OUR PHILOSOPHY</span></div>
+        <h2 id="philosophyTitle">Designed for people. Inspired by place.</h2>
+      </div>
+      <p class="philosophy-quote" id="philosophyQuote">“Good architecture should feel as though it belongs — to its place, its people, and its time.”</p>
+    </section>
+
+    <section class="section inquiry" id="inquiry">
+      <div class="kicker"><span>05</span><span id="formKicker">START A CONVERSATION</span></div>
+      <div class="form-wrap">
+        <div class="form-intro">
+          <p class="eyebrow" id="formEyebrow">HAVE A PROJECT IN MIND?</p>
+          <h2 id="formTitle">Let's create something meaningful.</h2>
+          <p id="formDescription">Ceritakan sedikit tentang studio dan proyek yang sedang Anda rencanakan. Kami akan menghubungi Anda melalui WhatsApp.</p>
+        </div>
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="field"><label for="formName">Nama *</label><input id="formName" name="name" required placeholder="Nama Anda"></div>
+            <div class="field"><label for="formEmail">Email</label><input id="formEmail" name="email" type="email" placeholder="email@contoh.com"></div>
+            <div class="field"><label for="formStudio">Nama studio / bisnis</label><input id="formStudio" name="studio" placeholder="Nama studio Anda"></div>
+            <div class="field"><label for="formWhatsapp">Nomor WhatsApp</label><input id="formWhatsapp" name="whatsapp" placeholder="08xxxxxxxxxx"></div>
+            <div class="field"><label for="formPackage">Paket / kebutuhan *</label><select id="formPackage" name="package" required></select></div>
+            <div class="field"><label for="formBudget">Estimasi budget</label><select id="formBudget" name="budget"></select></div>
+            <div class="field full"><label for="formMessage">Ceritakan proyek Anda *</label><textarea id="formMessage" name="message" required placeholder="Jenis proyek, kebutuhan website, referensi, dan informasi lain..."></textarea></div>
+          </div>
+          <button class="btn btn-dark form-submit" type="submit" id="formSubmit">SEND INQUIRY VIA WHATSAPP ↗</button>
+          <p class="form-note" id="formNote">Form ini akan membuka WhatsApp dengan pesan yang sudah terisi. Data tidak disimpan di database website.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-photo">
+        <div class="photo">
+          <div class="photo-placeholder"><b>CLOSING IMAGE</b><small>gambar/contact.png</small></div>
+          <img id="contactImage" src="gambar/contact.png" alt="Architecture project detail">
+        </div>
+      </div>
+      <div class="contact-content">
+        <p class="eyebrow" id="closingEyebrow">A NEW BEGINNING</p>
+        <h2 id="closingTitle">Have a project in mind?</h2>
+        <p id="closingDescription">Mari bicarakan ide, kebutuhan, dan kemungkinan yang bisa kita wujudkan bersama.</p>
+        <a class="btn wa-link" href="#inquiry" id="closingCta">LET'S TALK ↗</a>
+        <div class="contact-info">
+          <span id="contactEmail">hello@ruangara.example</span>
+          <span id="contactLocation">Bandung, Indonesia</span>
+          <span id="contactHours">Monday – Saturday · 09.00–17.00 WIB</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#home" id="footerBrand">RUANGARA</a>
+    <small id="footerDescriptor">ARCHITECTURE & DESIGN STUDIO · BANDUNG</small>
+    <small id="copyright">© 2026 RUANGARA. ALL RIGHTS RESERVED.</small>
+    <small class="zigft-credit" id="footerCredit">DEMO WEBSITE BY ZIGFT STUDIO</small>
+  </footer>
+
+  <a class="float-wa wa-link" href="#inquiry" id="floatingWhatsapp"><b>◉</b> DISCUSS A PROJECT</a>
+
+  <script>
+    /* ============================================================
+       EDIT BAGIAN INI SAJA UNTUK MEMBUAT DEMO CLIENT BARU.
+       Tidak perlu mengedit HTML/CSS di bawahnya.
+
+       CARA GANTI GAMBAR:
+       1. Masukkan gambar ke folder "gambar".
+       2. Gunakan nama file yang tertera pada bagian images.
+       3. Atau ubah path gambar di bawah ini.
+       Contoh: hero: "gambar/rumah-client.png"
+
+       WHATSAPP:
+       Isi nomor dengan kode negara tanpa tanda + atau spasi.
+       Contoh Indonesia: 6281234567890
+       ============================================================ */
+
+    const CLIENT = {
+      /* 1. IDENTITAS BRAND */
+      brand: {
+        name: "RUANGARA",
+        descriptor: "ARCHITECTURE & DESIGN STUDIO",
+        location: "Bandung, Indonesia",
+        email: "hello@ruangara.example",
+        hours: "Monday – Saturday · 09.00–17.00 WIB",
+        logo: "gambar/logo.png" // Opsional. Jika tidak ada, nama brand tetap tampil.
+      },
+
+      /* 2. WHATSAPP & KONTAK */
+      contact: {
+        whatsappNumber: "", // WAJIB DIGANTI: contoh "6281234567890"
+        whatsappGreeting: "Halo RUANGARA, saya ingin berdiskusi mengenai proyek dan website studio.",
+        formIntro: "Halo RUANGARA, saya ingin konsultasi mengenai website studio kami.",
+        instagramUrl: "https://instagram.com/",
+        instagramLabel: "@ruangara.studio"
+      },
+
+      /* 3. TEMA WARNA — gunakan kode HEX */
+      theme: {
+        background: "#F5F3EE",
+        surface: "#EAE7DF",
+        text: "#262923",
+        muted: "#77796F",
+        accent: "#A58D6B",
+        line: "#D9D6CC",
+        dark: "#252923"
+      },
+
+      /* 4. GAMBAR — simpan semua file di folder gambar */
+      images: {
+        hero: "gambar/hero.png",
+        about: "gambar/about.png",
+        contact: "gambar/contact.png",
+        projects: [
+          "gambar/project-01.png",
+          "gambar/project-02.png",
+          "gambar/project-03.png",
+          "gambar/project-04.png"
+        ]
+      },
+
+      /* 5. HERO / BAGIAN PALING ATAS */
+      hero: {
+        eyebrow: "ARCHITECTURE & INTERIORS · BANDUNG, INDONESIA",
+        line1: "Spaces that",
+        line2: "inspire.",
+        description: "Kami merancang ruang yang menyatukan fungsi, estetika, dan hubungan manusia dengan lingkungan sekitarnya.",
+        primaryCta: "START A CONVERSATION",
+        secondaryCta: "EXPLORE PROJECTS",
+        note: "Architecture · Interior · Thoughtful living",
+        caption: "01 / SELECTED PROJECT",
+        captionRight: "DESIGNED WITH INTENTION",
+        stamp: "FORM<br>MEETS<br>FEELING",
+        imageAlt: "Contemporary architecture project"
+      },
+
+      /* 6. PROFIL STUDIO */
+      about: {
+        kicker: "OUR PERSPECTIVE",
+        eyebrow: "A THOUGHTFUL APPROACH",
+        title: "Architecture begins with understanding.",
+        description: "Bagi kami, arsitektur bukan hanya tentang membangun ruang. Ini tentang memahami bagaimana manusia hidup, berinteraksi, dan merasakan lingkungan di sekitarnya.",
+        signature: "Designed around the way you live.",
+        imageAlt: "Studio and design process"
+      },
+
+      /* 7. PORTFOLIO / PROYEK UNGGULAN */
+      portfolio: {
+        kicker: "THE PORTFOLIO",
+        title: "Selected works, shaped by purpose.",
+        intro: "Setiap proyek dimulai dari tempat, kebutuhan, dan cerita orang-orang yang menghidupkannya.",
+        items: [
+          { title: "The Nara Residence", category: "Residential", location: "Bandung, Indonesia", year: "2025", alt: "Contemporary tropical residence" },
+          { title: "Senja Tropical House", category: "Residential", location: "Bali, Indonesia", year: "2025", alt: "Tropical house surrounded by greenery" },
+          { title: "Atelier 28", category: "Commercial", location: "Jakarta, Indonesia", year: "2024", alt: "Modern commercial interior" },
+          { title: "The Grove Villa", category: "Hospitality", location: "Lombok, Indonesia", year: "2024", alt: "Modern villa architecture" }
+        ]
+      },
+
+      /* 8. LAYANAN */
+      services: {
+        kicker: "WHAT WE DO",
+        title: "Design with a sense of belonging.",
+        intro: "Dari konsep arsitektur hingga detail interior, kami mengembangkan solusi desain yang menyatukan ide dan kebutuhan menjadi ruang yang bermakna.",
+        items: [
+          { title: "Architectural Design", description: "Perancangan arsitektur dari pengembangan konsep, tata ruang, hingga desain bangunan." },
+          { title: "Interior Architecture", description: "Perencanaan ruang dalam dengan perhatian pada material, pencahayaan, fungsi, dan detail." },
+          { title: "Residential Design", description: "Desain hunian yang merespons kebutuhan, karakter, dan gaya hidup penghuninya." },
+          { title: "Commercial Architecture", description: "Ruang komersial yang menghubungkan identitas brand, pengalaman pengguna, dan fungsi." }
+        ]
+      },
+
+      /* 9. FILOSOFI */
+      philosophy: {
+        kicker: "OUR PHILOSOPHY",
+        title: "Designed for people. Inspired by place.",
+        quote: "“Good architecture should feel as though it belongs — to its place, its people, and its time.”"
+      },
+
+      /* 10. FORM KONSULTASI */
+      inquiry: {
+        kicker: "START A CONVERSATION",
+        eyebrow: "HAVE A PROJECT IN MIND?",
+        title: "Let's create something meaningful.",
+        description: "Ceritakan sedikit tentang studio dan proyek yang sedang Anda rencanakan. Kami akan menghubungi Anda melalui WhatsApp.",
+        submitText: "SEND INQUIRY VIA WHATSAPP",
+        note: "Form ini akan membuka WhatsApp dengan pesan yang sudah terisi. Data tidak disimpan di database website.",
+        packages: [
+          "Residential Architecture",
+          "Interior Design",
+          "Commercial / Hospitality Design",
+          "Renovation / Redesign",
+          "Konsultasi / Belum menentukan kebutuhan"
+        ],
+        budgets: [
+          "Belum ditentukan",
+          "Di bawah Rp100 juta",
+          "Rp100 juta – Rp250 juta",
+          "Rp250 juta – Rp500 juta",
+          "Rp500 juta – Rp1 miliar",
+          "Di atas Rp1 miliar"
+        ]
+      },
+
+      /* 11. PENUTUP & FOOTER */
+      closing: {
+        eyebrow: "A NEW BEGINNING",
+        title: "Have a project in mind?",
+        description: "Mari bicarakan ide, kebutuhan, dan kemungkinan yang bisa kita wujudkan bersama.",
+        cta: "LET'S TALK"
+      },
+
+      /* 12. PITA DEMO — jangan hilangkan saat dipakai untuk preview calon client */
+      demo: {
+        showRibbon: true,
+        ribbonText: "DEMO BUATAN ZIGFT STUDIO — CONTOH KONSEP WEBSITE",
+        footerCredit: "DEMO WEBSITE BY ZIGFT STUDIO"
+      },
+
+      /* 13. SEO */
+      seo: {
+        title: "RUANGARA — Architecture & Design Studio",
+        description: "Architecture and interior design studio creating thoughtful spaces."
+      }
+    };
+
+    /* ============================================================
+       MESIN WEBSITE — SEBAIKNYA TIDAK PERLU DIEDIT.
+       Semua konten diambil dari object CLIENT di atas.
+       ============================================================ */
+    const $ = (id) => document.getElementById(id);
+    const setText = (id, value) => { if ($(id) && value !== undefined) $(id).textContent = value; };
+    const setImage = (id, src, alt) => {
+      const el = $(id);
+      if (!el || !src) return;
+      el.src = src;
+      if (alt) el.alt = alt;
+      el.onerror = () => { el.style.display = "none"; };
+    };
+    const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[char]));
+
+    function applyTheme() {
+      const t = CLIENT.theme;
+      const root = document.documentElement;
+      root.style.setProperty("--bg", t.background);
+      root.style.setProperty("--surface", t.surface);
+      root.style.setProperty("--ink", t.text);
+      root.style.setProperty("--muted", t.muted);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--line", t.line);
+      root.style.setProperty("--dark", t.dark);
+    }
+
+    function whatsappUrl(message) {
+      const number = (CLIENT.contact.whatsappNumber || "").replace(/\D/g, "");
+      if (!number) return "";
+      return `https://wa.me/${number}?text=${encodeURIComponent(message || CLIENT.contact.whatsappGreeting)}`;
+    }
+
+    function openWhatsApp(message) {
+      const url = whatsappUrl(message);
+      if (!url) {
+        alert("Nomor WhatsApp belum diatur. Buka index.html lalu isi CLIENT.contact.whatsappNumber di bagian konfigurasi.");
+        return false;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+      return true;
+    }
+
+    function renderBrand() {
+      setText("brandName", CLIENT.brand.name);
+      setText("brandDescriptor", CLIENT.brand.descriptor);
+      setText("footerBrand", CLIENT.brand.name);
+      setText("footerDescriptor", `${CLIENT.brand.descriptor} · ${CLIENT.brand.location}`);
+      setText("copyright", `© ${new Date().getFullYear()} ${CLIENT.brand.name}. ALL RIGHTS RESERVED.`);
+      setText("contactEmail", CLIENT.brand.email);
+      setText("contactLocation", CLIENT.brand.location);
+      setText("contactHours", CLIENT.brand.hours);
+      const logo = $("brandLogoImage");
+      if (CLIENT.brand.logo) {
+        logo.src = CLIENT.brand.logo;
+        logo.onload = () => { logo.style.display = "block"; };
+        logo.onerror = () => { logo.style.display = "none"; };
+      }
+    }
+
+    function renderHero() {
+      const h = CLIENT.hero;
+      setText("heroEyebrow", h.eyebrow);
+      setText("heroLine1", h.line1);
+      setText("heroLine2", h.line2);
+      setText("heroDescription", h.description);
+      setText("heroCta", `${h.primaryCta} ↗`);
+      setText("heroSecondary", `${h.secondaryCta} ↓`);
+      setText("heroNote", h.note);
+      setText("heroCaption", h.caption);
+      setText("heroCaptionRight", h.captionRight);
+      $("heroStamp").innerHTML = h.stamp;
+      setImage("heroImage", CLIENT.images.hero, h.imageAlt);
+    }
+
+    function renderAbout() {
+      const a = CLIENT.about;
+      setText("aboutKicker", a.kicker);
+      setText("aboutEyebrow", a.eyebrow);
+      setText("aboutTitle", a.title);
+      setText("aboutDescription", a.description);
+      setText("aboutSignature", a.signature);
+      setImage("aboutImage", CLIENT.images.about, a.imageAlt);
+    }
+
+    function renderPortfolio() {
+      const p = CLIENT.portfolio;
+      setText("worksKicker", p.kicker);
+      setText("worksTitle", p.title);
+      setText("worksIntro", p.intro);
+      $("projectGrid").innerHTML = p.items.map((item, i) => `
+        <article class="project">
+          <div class="photo project-photo">
+            <div class="photo-placeholder"><b>PROJECT IMAGE ${String(i + 1).padStart(2,"0")}</b><small>${escapeHtml(CLIENT.images.projects[i] || "")}</small></div>
+            <img src="${escapeHtml(CLIENT.images.projects[i] || "")}" alt="${escapeHtml(item.alt)}"
+              onerror="this.style.display='none'">
+          </div>
+          <div class="project-meta">
+            <div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.category)} · ${escapeHtml(item.location)}</p></div>
+            <span>${escapeHtml(item.year)}</span>
+          </div>
+        </article>`).join("");
+    }
+
+    function renderServices() {
+      const s = CLIENT.services;
+      setText("servicesKicker", s.kicker);
+      setText("servicesTitle", s.title);
+      setText("servicesIntro", s.intro);
+      $("serviceList").innerHTML = s.items.map((item, i) => `
+        <article class="service">
+          <span class="service-num">${String(i + 1).padStart(2,"0")}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description)}</p>
+          <span class="service-arrow">↗</span>
+        </article>`).join("");
+    }
+
+    function renderPhilosophy() {
+      setText("philosophyKicker", CLIENT.philosophy.kicker);
+      setText("philosophyTitle", CLIENT.philosophy.title);
+      setText("philosophyQuote", CLIENT.philosophy.quote);
+    }
+
+    function renderInquiry() {
+      const f = CLIENT.inquiry;
+      setText("formKicker", f.kicker);
+      setText("formEyebrow", f.eyebrow);
+      setText("formTitle", f.title);
+      setText("formDescription", f.description);
+      setText("formSubmit", `${f.submitText} ↗`);
+      setText("formNote", f.note);
+      $("formPackage").innerHTML = `<option value="">Pilih paket / kebutuhan</option>` +
+        f.packages.map(x => `<option>${escapeHtml(x)}</option>`).join("");
+      $("formBudget").innerHTML = `<option value="">Pilih estimasi budget</option>` +
+        f.budgets.map(x => `<option>${escapeHtml(x)}</option>`).join("");
+    }
+
+    function renderClosing() {
+      const c = CLIENT.closing;
+      setText("closingEyebrow", c.eyebrow);
+      setText("closingTitle", c.title);
+      setText("closingDescription", c.description);
+      setText("closingCta", `${c.cta} ↗`);
+      setImage("contactImage", CLIENT.images.contact, "Architecture project detail");
+    }
+
+    function bindWhatsApp() {
+      document.querySelectorAll(".wa-link").forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          openWhatsApp(CLIENT.contact.whatsappGreeting);
+        });
+      });
+      $("inquiryForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const message = [
+          CLIENT.contact.formIntro,
+          "",
+          `Nama: ${data.get("name") || "-"}`,
+          `Email: ${data.get("email") || "-"}`,
+          `Studio / Bisnis: ${data.get("studio") || "-"}`,
+          `WhatsApp: ${data.get("whatsapp") || "-"}`,
+          `Paket: ${data.get("package") || "-"}`,
+          `Estimasi budget: ${data.get("budget") || "-"}`,
+          "",
+          "Detail proyek:",
+          data.get("message") || "-"
+        ].join("\n");
+        openWhatsApp(message);
+      });
+    }
+
+    function setupMobileMenu() {
+      const button = $("menuBtn");
+      const menu = $("mobileNav");
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!open));
+        button.textContent = open ? "☰" : "×";
+        menu.hidden = open;
+      });
+      menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        menu.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+        button.textContent = "☰";
+      }));
+    }
+
+    function init() {
+      applyTheme();
+      document.title = CLIENT.seo.title;
+      document.querySelector('meta[name="description"]').content = CLIENT.seo.description;
+      renderBrand();
+      renderHero();
+      renderAbout();
+      renderPortfolio();
+      renderServices();
+      renderPhilosophy();
+      renderInquiry();
+      renderClosing();
+      $("demoRibbon").textContent = CLIENT.demo.ribbonText;
+      $("demoRibbon").style.display = CLIENT.demo.showRibbon ? "block" : "none";
+      setText("footerCredit", CLIENT.demo.footerCredit);
+      bindWhatsApp();
+      setupMobileMenu();
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -1,37 +1,51 @@
-ZIGFT WEBSITE DEMO — ARCHITECTURE / INTERIOR STUDIO
+# ZIGFT Studio — Studio Presence
 
-STRUKTUR
-- index.html
-- gambar/
-  - README.txt
-  - hero.png (tambahkan sendiri)
-  - about.png (tambahkan sendiri)
-  - contact.png (tambahkan sendiri)
-  - project-01.png s/d project-04.png (tambahkan sendiri)
-  - logo.png (opsional)
+Template website one-page arsitektur/interior dengan tampilan editorial premium dan konfigurasi client terpusat.
 
-CARA EDIT CLIENT
-1. Buka index.html di VS Code, Notepad++, atau editor teks.
-2. Cari bagian: const CLIENT = {
-3. Ubah data pada object CLIENT saja. Semua teks, brand, warna, gambar,
-   layanan, portfolio, kontak, dan isi form dikelola dari sana.
-4. Untuk nomor WhatsApp, isi CLIENT.contact.whatsappNumber dengan nomor
-   internasional tanpa tanda + atau spasi. Contoh: 6281234567890.
-5. Ubah pesan otomatis pada CLIENT.contact.whatsappGreeting dan
-   CLIENT.contact.formIntro.
-6. Ganti gambar di folder gambar/ atau ubah path pada CLIENT.images.
-7. Simpan lalu refresh browser.
+## Struktur
+- `client.config.js` — satu-satunya tempat mengubah identitas, konten, warna, gambar, kontak, form, SEO, dan preview WhatsApp.
+- `index.template.html` — mesin/layout. Jangan edit untuk pekerjaan client biasa.
+- `build.mjs` — generator HTML statis. Membaca `client.config.js`, memasukkan metadata OG ke HTML mentah, lalu menghasilkan `dist/`.
+- `gambar/` — masukkan seluruh gambar client di sini.
 
-FITUR
-- One-page responsive landing page.
-- Pita DEMO BUATAN ZIGFT STUDIO.
-- Hero, about, portfolio, services, philosophy, inquiry form, contact.
-- Form konsultasi membuat pesan otomatis dan membuka WhatsApp.
-- Pilihan paket dan estimasi budget berasal dari konfigurasi.
-- Nama brand yang sama otomatis dipakai di header, SEO title (set manual),
-  dan footer; ubah nama pada CLIENT.brand.name dan CLIENT.seo.title.
+## Cara mengedit client
+Edit `client.config.js`. Pastikan:
+1. `brand.name`, email, lokasi, nomor WhatsApp benar.
+2. Semua gambar sesuai path dan nama file.
+3. `seo.canonicalUrl` diisi URL website yang akan dipakai.
+4. `seo.ogImage` diisi URL HTTPS absolut menuju gambar preview, misalnya `https://domain-client.com/gambar/og-preview.jpg`.
+5. Gambar OG sebaiknya 1200x630 px (rasio 1.91:1), JPG/PNG, dan bisa diakses publik tanpa login.
 
-DEPLOY
-Upload folder project ini ke repository GitHub. Pastikan index.html berada
-di root repository agar Vercel dapat menyajikannya sebagai static website.
-Tidak membutuhkan npm install, framework, backend, atau build command.
+## Build lokal
+Perlu Node.js 18 atau lebih baru. Tidak perlu npm install.
+
+```bash
+node build.mjs
+```
+
+Hasil siap deploy ada di `dist/`. Deploy isi folder `dist` ke Vercel.
+
+## Vercel
+- Framework Preset: Other
+- Build Command: `node build.mjs`
+- Output Directory: `dist`
+- Install Command: kosong / default tanpa dependency
+- Root Directory: folder project
+
+Jika deploy dari GitHub, push ke repo lalu atur pengaturan di Vercel seperti di atas.
+
+## Catatan penting WhatsApp
+WhatsApp membaca Open Graph dari HTML mentah yang disajikan server. Browser JavaScript tidak cukup untuk mengubah thumbnail crawler. Karena itu, generator build menyuntikkan `og:title`, `og:description`, `og:image`, canonical, dan Twitter metadata dari `client.config.js` ke HTML sebelum deploy.
+
+Setelah mengganti `ogImage` atau metadata, build dan deploy ulang. Preview WhatsApp dapat tersimpan di cache; uji dengan URL baru atau tunggu cache diperbarui.
+
+## Isi folder gambar
+Sediakan file:
+- `logo.png`
+- `hero.png`
+- `about.png`
+- `project-01.png` sampai `project-04.png`
+- `contact.png`
+- `og-preview.jpg`
+
+Jangan gunakan placeholder portfolio sebagai proyek nyata tanpa izin/konfirmasi client. Ganti nama, lokasi, tahun, dan foto dengan portofolio asli client.

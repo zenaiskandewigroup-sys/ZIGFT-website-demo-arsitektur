@@ -45,10 +45,10 @@ export default {
   seo: {
     title: "INTERLOOK.ID — Architecture & Design Studio",
     description: "Studio arsitektur dan desain interior yang merancang ruang dengan identitas, fungsi, dan karakter.",
-    canonicalUrl: "https://your-domain.vercel.app/",
+    canonicalUrl: "https://zigft-website-demo-arsitektur.vercel.app/",
     ogTitle: "INTERLOOK.ID | Architecture & Design Studio",
     ogDescription: "Discover thoughtful architecture and interior spaces by INTERLOOK.ID.",
-    ogImage: "https://your-domain.vercel.app/gambar/og-preview.jpg",
+    ogImage: "https://zigft-website-demo-arsitektur.vercel.app//gambar/og-preview.jpg",
     ogImageAlt: "INTERLOOK.ID — Architecture & Design Studio",
     twitterCard: "summary_large_image",
     themeColor: "#F4F1EA"
